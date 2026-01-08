@@ -1,3 +1,4 @@
+import ControlledCom from "./controlledComponent"
 import CustomCarousel from "./CustomCarosel"
 import CustomNavbar from "./CustomNavbar"
 
@@ -7,6 +8,7 @@ function About(){
     <>
     <CustomNavbar/>
     <CustomCarousel/>
+    <ControlledCom/>
     <h1>this is about page</h1>
     </>
    ) 

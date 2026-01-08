@@ -10,9 +10,9 @@ import { Link } from 'react-router';
 
 function CustomNavbar() {
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
+    <Navbar expand="lg" className="bg-body-tertiary" fixed='top'>
       <Container fluid>
-       <Link to="/"><Navbar.Brand >Blinkit</Navbar.Brand></Link> 
+       <Link to="/"><Navbar.Brand>Blinkit</Navbar.Brand></Link> 
         <Navbar.Toggle aria-controls="navbarScroll" />
         <Navbar.Collapse id="navbarScroll">
           <Nav
@@ -20,7 +20,7 @@ function CustomNavbar() {
             style={{ maxHeight: '100px' }}
             navbarScroll
           >
-           <Link to="/about">about</Link>
+           <Link to="/about">about</Link> 
            <Link to="/profile">profile</Link>
            servies
             <NavDropdown title="Link" id="navbarScrollingDropdown">

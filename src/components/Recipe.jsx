@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router";
-import { CustomSpinner } from "./Customspinner";
+import { useParams } from "react-router"
 
 
 function Recipe(){
     const [recipe,setrecipe]=useState("")
-    const value=useParams()
-    useEffect(()=>{
-        fetch(`https://dummyjson.com/recipes/${value.id}`)
+   let {id}=useParams()
+
+   useEffect(()=>{
+    fetch(`https://dummyjson.com/recipes/${id}`)
 .then(res => res.json())
-.then((jsondata)=>{
-  setrecipe(jsondata)
+.then((response)=>{
+    setrecipe(response)
 });
-    })
-    return(
-        <>
-        {recipe?<><img src={recipe.image} style={{width:"300px"}}/></>:<CustomSpinner/>}
-        </>
-    )
+   },[])
+   
+    return(<>
+    <h1>recipe{id}</h1>
+    {recipe&&<img src={recipe.image} style={{width:"300px"}}/>}
+    </>)
 }
 export default Recipe
