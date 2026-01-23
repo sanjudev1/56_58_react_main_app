@@ -1,14 +1,7 @@
 import { ReactFlow, MiniMap } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
-
-
-export const defaultEdges = [
-  { id: 'e1-2', source: '1', target: '2' },
-  { id: 'e2-3', source: '2', target: '3', animated: true },
-];
-
-const defaultNodes = [
+export const defaultNodes = [
   {
     id: '1',
     type: 'input',
@@ -33,6 +26,11 @@ const defaultNodes = [
   },
 ];
 
+
+export const defaultEdges = [
+  { id: 'e1-2', source: '1', target: '2' },
+  { id: 'e2-3', source: '2', target: '3', animated: true },
+];
 
 const nodeColor = (node) => {
   switch (node.type) {

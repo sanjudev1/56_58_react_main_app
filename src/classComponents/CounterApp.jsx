@@ -1,16 +1,19 @@
 import React from "react"
 
 class CounterApp extends React.Component{
-    state={
+     constructor(){
+       this.state={
       count:0
     }
-    increment=()=>{
+     }
+     increment=()=>{
       this.setState({count:this.state.count+1})
     }
 
     decrement=()=>{
-        
+      this.setState({count:this.state.count-1})
     }
+   
  render(){
     return(
        <div style={{margin:"10%"}}>

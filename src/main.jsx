@@ -10,8 +10,11 @@ import About from "./components/About.jsx"
 import Recipe from './components/Recipe.jsx';
 import TemplateDemo from './components/Timeline.jsx';
 import { PrimeReactProvider } from "primereact/api";
+import { createContext } from 'react';
+export const Waiter_1= createContext()
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+ 
+     <Waiter_1 value="chicken biryani">
      <PrimeReactProvider value={{ unstyled: false }}>
       <BrowserRouter> 
     <Routes>
@@ -22,5 +25,6 @@ createRoot(document.getElementById('root')).render(
     </Routes>
   </BrowserRouter>,
     </PrimeReactProvider>
-  </StrictMode>,
+     </Waiter_1>
+
 )
