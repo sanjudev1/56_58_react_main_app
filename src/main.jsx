@@ -11,20 +11,26 @@ import Recipe from './components/Recipe.jsx';
 import TemplateDemo from './components/Timeline.jsx';
 import { PrimeReactProvider } from "primereact/api";
 import { createContext } from 'react';
+import { Provider } from 'react-redux'
+import {  store } from './store/blinkitstore.jsx';
+import { Cart } from './components/cart.jsx';
 export const Waiter_1= createContext()
 createRoot(document.getElementById('root')).render(
  
-     <Waiter_1 value="chicken biryani">
+    <Provider store={store}>
+     
      <PrimeReactProvider value={{ unstyled: false }}>
       <BrowserRouter> 
     <Routes>
       <Route path="/" element={<App />} />
       <Route path="/about" element={<About />} />
+      <Route path="/cart" element={<Cart />} />
       <Route path="/recipe/:id" element={<Recipe />} />
       <Route path="*" element={<TemplateDemo />} />
     </Routes>
   </BrowserRouter>,
     </PrimeReactProvider>
-     </Waiter_1>
+    </Provider>
+     
 
 )

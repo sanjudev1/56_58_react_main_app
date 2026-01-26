@@ -5,10 +5,12 @@ import Form from 'react-bootstrap/Form';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
+import { useSelector } from 'react-redux';
 import { Link } from 'react-router';
 
 
 function CustomNavbar() {
+ const recipes = useSelector((state) => state.fresh_recipes.recipes)
   return (
     <Navbar expand="lg" className="bg-body-tertiary" fixed='top'>
       <Container fluid>
@@ -21,7 +23,7 @@ function CustomNavbar() {
             navbarScroll
           >
            <Link to="/about">about</Link> 
-           <Link to="/profile">profile</Link>
+           <Link to="/cart">cart {recipes.length}</Link>
            servies
             <NavDropdown title="Link" id="navbarScrollingDropdown">
               <NavDropdown.Item href="#action3">Action</NavDropdown.Item>

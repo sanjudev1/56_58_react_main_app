@@ -1,23 +1,21 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router";
+import { CustomSpinner } from "./Customspinner";
+import useFetch from "../customhooks/usefetch";
 
+import { useSelector, useDispatch } from 'react-redux'
+import { increment } from "../blinkitproducts/recipes";
 
 
 function FetchProducts(){
-  const [recipes,setrecipes]=useState("") // state ni create cheyali
-  //<--------------------------> 
-  useEffect(()=>{
-    //copy the dummyjson code
-    fetch('https://dummyjson.com/recipes')
-    .then(res => res.json())
-    .then((jsonresponse)=>{
-      setrecipes(jsonresponse.recipes) // response ni state ki update cheystunna
-    });
-    //
-   },[])
-  // <------------------------>
-  return(<>
-    {recipes.length>0 && recipes.map(item=><Link to={`/recipe/${item.id}`}><img src={item.image} style={{width:"250px"}}/></Link>)}
-  </>)
+  const dispatch = useDispatch()
+  const k=useSelector((state)=>state)
+  console.log(k)
+  
+  const {data,loading}=useFetch("https://dummyjson.com/recipes")
+  
+  return(<div style={{display:"flex",flexWrap:"wrap"}}>
+    {data?.recipes?.length>0 ? data.recipes.map(item=><div style={{display:"flex",flexDirection:"column",width:"250px"}}><Link to={`/recipe/${item.id}`}><img src={item.image} style={{width:"250px"}}/></Link> <button  onClick={() => dispatch(increment(item))}>add to Cart</button></div>):<CustomSpinner/>}
+  </div>)
 }
 export default FetchProducts

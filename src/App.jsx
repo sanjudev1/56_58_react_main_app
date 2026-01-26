@@ -9,8 +9,8 @@ function App(){
     <>
     <CustomNavbar/>
     <CustomCarousel/>
-    <ParentAnimal/>
    <FetchProducts/>
+   
     </>
   )
 }
